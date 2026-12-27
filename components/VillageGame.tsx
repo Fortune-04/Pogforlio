@@ -18,6 +18,7 @@ export default function VillageGame() {
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const enterRef = useRef<HTMLAnchorElement>(null)
+  const padRef = useRef<HTMLDivElement>(null)
   const input = useRef({ left: false, right: false, jump: false })
   const [near, setNear] = useState<Place>()
   const [found, setFound] = useState<string[]>([])
@@ -121,6 +122,11 @@ export default function VillageGame() {
       frame = requestAnimationFrame(loop)
     }
 
+    // Stops iOS turning a held button into a long-press that selects nearby text.
+    const pad = padRef.current
+    const noLongPress = (e: TouchEvent) => e.preventDefault()
+    pad?.addEventListener('touchstart', noLongPress, { passive: false })
+
     const release = () => { input.current = { left: false, right: false, jump: false } }
 
     function onKeyDown(e: KeyboardEvent) {
@@ -174,6 +180,7 @@ export default function VillageGame() {
       window.removeEventListener('blur', release)
       stage.removeEventListener('blur', release)
       canvas.removeEventListener('click', onClick)
+      pad?.removeEventListener('touchstart', noLongPress)
     }
   }, [])
 
@@ -186,7 +193,7 @@ export default function VillageGame() {
   })
 
   return (
-    <div>
+    <div className="select-none [-webkit-touch-callout:none]">
       <div
         ref={stageRef}
         tabIndex={0}
@@ -198,6 +205,16 @@ export default function VillageGame() {
       </div>
       <div className="bg-ink text-paper">
         <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-3 py-4 min-h-[9.5rem] sm:min-h-[6rem]">
+          {/* First, so the buttons stay under the thumb when the text below changes height. */}
+          <div ref={padRef} className="touch-only gap-3 w-full">
+            <button type="button" aria-label="Walk left" className="key pad" {...hold('left')}>
+              <svg viewBox="0 0 8 8" className="w-5 h-5" shapeRendering="crispEdges" fill="currentColor"><path d="M5 0h1v8H5V7H4V6H3V5H2V3h1V2h1V1h1z" /></svg>
+            </button>
+            <button type="button" aria-label="Walk right" className="key pad" {...hold('right')}>
+              <svg viewBox="0 0 8 8" className="w-5 h-5" shapeRendering="crispEdges" fill="currentColor"><path d="M3 0H2v8h1V7h1V6h1V5h1V3H5V2H4V1H3z" /></svg>
+            </button>
+            <button type="button" className="key pad ml-auto" {...hold('jump')}>Jump</button>
+          </div>
           <div className="flex-1 basis-64 min-w-0">
             {near ? (
               <>
@@ -220,15 +237,6 @@ export default function VillageGame() {
           <p className="font-pixel text-xl tabular-nums" aria-label={`${found.length} of ${coins.length} coins collected`}>
             <span className="text-gold">Coins</span> {found.length}/{coins.length}
           </p>
-          <div className="touch-only gap-3 w-full select-none">
-            <button type="button" aria-label="Walk left" className="key pad" {...hold('left')}>
-              <svg viewBox="0 0 8 8" className="w-5 h-5" shapeRendering="crispEdges" fill="currentColor"><path d="M5 0h1v8H5V7H4V6H3V5H2V3h1V2h1V1h1z" /></svg>
-            </button>
-            <button type="button" aria-label="Walk right" className="key pad" {...hold('right')}>
-              <svg viewBox="0 0 8 8" className="w-5 h-5" shapeRendering="crispEdges" fill="currentColor"><path d="M3 0H2v8h1V7h1V6h1V5h1V3H5V2H4V1H3z" /></svg>
-            </button>
-            <button type="button" className="key pad ml-auto" {...hold('jump')}>Jump</button>
-          </div>
         </div>
       </div>
     </div>

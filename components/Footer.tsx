@@ -1,16 +1,13 @@
-import Link from 'next/link'
+import { profile } from '../data/profile'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-base-300/50 py-12 mt-auto">
-      <div className="container mx-auto px-6 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="space-y-2">
-          <p className="font-semibold gradient-text text-lg">Ali</p>
-          <p className="text-sm text-base-content/50">© {new Date().getFullYear()} All rights reserved.</p>
-        </div>
-        <div className="flex gap-6 text-sm">
-          <Link href="https://github.com/" target="_blank" className="text-base-content/50 hover:text-primary transition-colors">GitHub</Link>
-          <Link href="https://linkedin.com/" target="_blank" className="text-base-content/50 hover:text-primary transition-colors">LinkedIn</Link>
+    <footer className="bg-ink text-paper">
+      <div className="wrap py-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="flex gap-6">
+          <a href={`https://github.com/${profile.github}`} target="_blank" rel="noopener noreferrer" className="link-plain">GitHub</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link-plain">LinkedIn</a>
+          <a href={`mailto:${profile.email}`} className="link-plain">Email</a>
         </div>
       </div>
     </footer>

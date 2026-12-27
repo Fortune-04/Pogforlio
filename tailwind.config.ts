@@ -10,23 +10,18 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        ink: '#231a2e',
+        paper: '#fff3d1',
+        soil: '#6e4133',
+        bedrock: '#3b2a3f',
+        gold: '#f7b92e',
+        coral: { DEFAULT: '#e8503a', dark: '#b03330' }
+      },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif']
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-out forwards',
-        'slide-up': 'slideUp 0.5s ease-out forwards',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
+        sans: ['var(--font-body)', 'Verdana', 'sans-serif'],
+        pixel: ['var(--font-pixel)', 'Courier New', 'monospace']
+      }
     }
   },
   plugins: [daisyui],
@@ -34,22 +29,22 @@ const config: Config = {
     themes: [
       {
         portfoolio: {
-          'primary': '#6366f1',
-          'primary-content': '#ffffff',
-          'secondary': '#a855f7',
+          'primary': '#f7b92e',
+          'primary-content': '#231a2e',
+          'secondary': '#e8503a',
           'secondary-content': '#ffffff',
-          'accent': '#22d3ee',
-          'accent-content': '#000000',
-          'neutral': '#1e1e2e',
-          'neutral-content': '#cdd6f4',
-          'base-100': '#0f0f17',
-          'base-200': '#181825',
-          'base-300': '#1e1e2e',
-          'base-content': '#cdd6f4',
-          'info': '#89b4fa',
-          'success': '#a6e3a1',
-          'warning': '#f9e2af',
-          'error': '#f38ba8'
+          'accent': '#74cbd8',
+          'accent-content': '#231a2e',
+          'neutral': '#231a2e',
+          'neutral-content': '#fff3d1',
+          'base-100': '#fff3d1',
+          'base-200': '#f3dfa9',
+          'base-300': '#dccfae',
+          'base-content': '#231a2e',
+          'info': '#3f8fb0',
+          'success': '#58a646',
+          'warning': '#f7b92e',
+          'error': '#b03330'
         }
       }
     ],

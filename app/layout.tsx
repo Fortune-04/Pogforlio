@@ -1,7 +1,11 @@
 import './globals.css'
 import type { Metadata } from 'next'
+import { Atkinson_Hyperlegible, Pixelify_Sans } from 'next/font/google'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+
+const pixel = Pixelify_Sans({ subsets: ['latin'], variable: '--font-pixel' })
+const body = Atkinson_Hyperlegible({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-body' })
 
 export const metadata: Metadata = {
   title: {
@@ -22,8 +26,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="portfoolio" className="font-sans">
-      <body className="min-h-screen flex flex-col bg-base-100 text-base-content">
+    <html lang="en" data-theme="portfoolio" className={`${pixel.variable} ${body.variable} font-sans`}>
+      <body className="min-h-screen flex flex-col bg-soil text-paper">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

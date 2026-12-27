@@ -5,7 +5,8 @@ Modern personal portfolio built with Next.js, TypeScript, Tailwind CSS, and Dais
 ## Features
 
 - App Router structure
-- Custom DaisyUI theme
+- Playable pixel-art village on the home page (`lib/world.ts` for layout and physics, `lib/pixelArt.ts` for the art)
+- Every project in `data/projects.ts` gets a building; add a case in `drawPlace` to give it its own design
 - Projects & blog preview sections
 - Responsive design
 - Vitest + Testing Library setup

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import PageTop from "../../../components/PageTop";
 import { posts } from "../../../data/posts";
 
 interface Props {
@@ -26,14 +27,18 @@ export default async function BlogPostPage({ params }: Props) {
   const post = posts.find((p) => p.slug === slug);
   if (!post) return notFound();
   return (
-    <article className="prose max-w-none">
-      <h1>{post.title}</h1>
-      <p className="lead">{post.summary}</p>
-      <p>
-        <em>Published {post.published}</em>
-      </p>
-      <hr />
-      <p>Placeholder content. Replace with MDX integration later.</p>
+    <article>
+      <PageTop title={post.title} place="blog">
+        <p>{post.summary}</p>
+      </PageTop>
+      <div className="soil">
+        <div className="wrap py-14">
+          <div className="panel p-6 md:p-10">
+            <p className="text-sm font-bold text-soil">Published {post.published}</p>
+            <p className="mt-4 text-lg">Placeholder content. Replace with MDX integration later.</p>
+          </div>
+        </div>
+      </div>
     </article>
   );
 }

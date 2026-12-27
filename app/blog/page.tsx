@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { posts } from '../../data/posts'
+import PageTop from '../../components/PageTop'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -9,26 +10,21 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="container mx-auto px-6 py-16 max-w-3xl">
-      <div className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-3">Blog</h1>
-        <p className="text-base-content/50 text-lg">Thoughts on building, shipping, and learning.</p>
-      </div>
-      <div className="space-y-1">
-        {posts.map(post => (
-          <Link
-            key={post.slug}
-            href={`/blog/${post.slug}`}
-            className="group flex items-baseline justify-between gap-4 py-4 border-b border-base-300/30 hover:border-primary/30 transition-colors"
-          >
-            <div className="min-w-0">
-              <h2 className="font-semibold group-hover:text-primary transition-colors truncate">{post.title}</h2>
-              <p className="text-sm text-base-content/50 mt-1 line-clamp-1">{post.summary}</p>
-            </div>
-            <span className="text-xs text-base-content/30 whitespace-nowrap flex-shrink-0">{post.published}</span>
-          </Link>
-        ))}
-      </div>
-    </div>
+    <>
+      <PageTop title="Blog" place="blog">
+        <p>Thoughts on building, shipping, and learning.</p>
+      </PageTop>
+      <section className="soil">
+        <div className="wrap py-14 grid grid-cols-1 gap-8">
+          {posts.map(post => (
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="panel panel-link p-6">
+              <h2 className="font-pixel text-2xl md:text-3xl leading-tight">{post.title}</h2>
+              <p className="mt-2">{post.summary}</p>
+              <p className="mt-3 text-sm font-bold text-soil">{post.published}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
   )
 }

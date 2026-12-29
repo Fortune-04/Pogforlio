@@ -43,7 +43,7 @@ Then open http://localhost:3000.
 
 ## Live Demo
 
-Visit the live site: [Portfoolio](https://fortune-04.github.io/Pogforlio/)
+Visit the live site: [Portfoolio](https://alihussin.com/)
 
 ## Deployment
 
@@ -54,21 +54,9 @@ Deploy easily to Vercel:
 
 ## Deployment Instructions
 
-Recommended: deploy to Vercel (first-class support for Next.js).
+Every push to `master` builds a static export and publishes it to GitHub Pages at https://alihussin.com.
 
-1. Create a Vercel project and connect it to this repository (optional) or use the Vercel CLI.
-2. In your GitHub repository settings > Secrets > Actions, add a secret named `VERCEL_TOKEN` with a personal token from your Vercel account.
-   - Optionally add `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` if you want the workflow to target a specific org/project explicitly.
-3. Push to `main` (or `master`) — the included GitHub Actions workflow will build and deploy automatically.
-
-Notes:
-
-- The workflow uses the `amondnet/vercel-action` action and runs `npm ci` and `npm run build` before deploying.
-- If you'd prefer manual or local deploys, install the Vercel CLI and run `npx vercel --prod` from the project root.
-
-Alternative (static export):
-
-- This repo uses the Next.js `app/` directory which may not be compatible with `next export` in all cases. If your site is fully static and you want to publish to GitHub Pages, add an `export` script and test `next export` locally first; otherwise prefer Vercel.
+The domain is registered with Cloudflare and set in the repository under Settings > Pages > Custom domain.
 
 ## If this project is not in a GitHub repository yet
 

@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Ali – Portfolio',
     description: 'Projects, writing, and tools I build.',
-    url: 'https://example.com',
+    url: 'https://alihussin.com',
     siteName: 'Ali',
     locale: 'en_US',
     type: 'website'
   },
-  metadataBase: new URL('https://example.com')
+  metadataBase: new URL('https://alihussin.com')
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
